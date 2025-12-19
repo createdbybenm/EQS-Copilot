@@ -1,0 +1,5 @@
+{
+    "chrome_driver_path" : "C:\\Tools\\chromedriver.exe",
+    "brave_bath" : "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe",
+    "brave_options_path" : "--user-data-dir=C:\\Users\\benmu\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data"
+}
