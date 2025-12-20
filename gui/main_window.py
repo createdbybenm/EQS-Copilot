@@ -1,4 +1,4 @@
-from app.tasks import toggle_heading, toggle_heading_mode
+from app.tasks import toggle_heading, toggle_heading_mode, toggle_anchor_mode, add_anchor
 from app.driver import get_driver
 from app.config import TASK_LIST_URL
 import tkinter as tk
@@ -18,10 +18,14 @@ class Gui:
         start_btn = tk.Button(root, text="Start", command=self.open_task_list)
         start_btn.pack(pady=5)
 
-        for heading in ["H1", "H2", "H3"]:
-            btn = tk.Button(root, text=heading, command=lambda h=heading: self.toggle_heading_mode(h))
-            btn.pack(pady=2)
-            self.btns[heading] = btn
+        for heading in [1, 2, 3]:
+            heading_btn = tk.Button(root, text=f"H{heading}", command=lambda h=heading: self.toggle_heading_mode(h))
+            heading_btn.pack(pady=2)
+            self.btns[heading] = heading_btn
+
+        anchor_btn = tk.Button(root, text="Anchor", command=lambda: self.toggle_anchor_mode())
+        anchor_btn.pack(pady=2)
+        self.btns["Anchor"] = anchor_btn
 
         # Keyboard shortcuts
         keyboard.add_hotkey('ctrl+shift+1', lambda: self.toggle_heading_mode("H1"))
@@ -41,3 +45,10 @@ class Gui:
             self.mode = heading
             for h, btn in self.btns.items():
                 btn.config(relief="sunken" if h == heading else "raised")
+
+    def toggle_anchor_mode(self):
+        if self.driver:
+            toggle_anchor_mode(self.driver)
+            self.mode = "Anchor"
+            for h, btn in self.btns.items():
+                btn.config(relief="sunken" if h == "Anchor" else "raised")

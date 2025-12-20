@@ -1,4 +1,4 @@
-from app.utils import load_config
+from app.utils import load_config, load_injections
 from app.config import DEFAULT_DRIVER_PATH, DEFAULT_BRAVE_PATH, DEFAULT_BRAVE_OPTIONS_PATH
 from selenium import webdriver
 # # from selenium.webdriver.chrome.service import Service
@@ -34,8 +34,12 @@ def switch_to_edit_tab(driver):
             if "edit-html" in driver.current_url:
                 print("✅Switched to edit page")
                 WebDriverWait(driver, 10).until(
-                    EC.presence_of_element_located((By.CLASS_NAME, "tox-edit-area__iframe"))
+                    lambda d: d.execute_script("return window.tinymce && tinymce.activeEditor !== null;")
                 )
+                driver.execute_script(load_injections())
+                driver.execute_script("""
+                        window.EditorAutomation.init();
+                    """)
                 return True
         print("ERROR: No edit page open.")
         return False

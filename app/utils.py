@@ -17,16 +17,11 @@ import os
 import sys
 
 def get_app_root():
-    """
-    Returns the directory where:
-    - main.py lives (dev)
-    - MyApp.exe lives (compiled)
-    """
     if getattr(sys, "frozen", False):
         # Running as compiled EXE
         return os.path.dirname(sys.executable)
     else:
-        # Running from source → main.py location
+        # Running from source
         return os.path.dirname(
             os.path.abspath(sys.modules["__main__"].__file__)
         )
@@ -42,3 +37,15 @@ def load_config():
 
     with open(config_path, "r", encoding="utf-8") as f:
         return json.load(f)
+    
+def load_injections():
+    app_root = get_app_root()
+    injections_path = os.path.join(app_root, "app", "injections.js") # Might leed to problems when compiled
+
+    if not os.path.exists(injections_path):
+        raise FileNotFoundError(
+            f"injections.json not found at {injections_path}"
+        )
+
+    with open(injections_path, "r", encoding="utf-8") as f:
+        return f.read()
