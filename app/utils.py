@@ -40,7 +40,8 @@ def load_config():
     
 def load_injections():
     app_root = get_app_root()
-    injections_path = os.path.join(app_root, "app", "injections.js") # Might leed to problems when compiled
+    # injections_path = os.path.join(app_root, "app", "injections.js") # Might leed to problems when compiled
+    injections_path = get_resource_path(os.path.join("app", "injections.js"))
 
     if not os.path.exists(injections_path):
         raise FileNotFoundError(
@@ -49,3 +50,7 @@ def load_injections():
 
     with open(injections_path, "r", encoding="utf-8") as f:
         return f.read()
+    
+def get_resource_path(relative_path):
+    base_path = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base_path, relative_path)

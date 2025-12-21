@@ -1,16 +1,18 @@
 from app.utils import load_config, load_injections
-from app.config import DEFAULT_BRAVE_PATH, DEFAULT_BRAVE_OPTIONS_PATH
+# from app.config import DEFAULT_BRAVE_PATH, DEFAULT_BRAVE_OPTIONS_PATH
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.common.by import By
+# from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+# from selenium.webdriver.support import expected_conditions as EC
 import os
 
 config = load_config()
 
-brave_path = config.get("brave_path", DEFAULT_BRAVE_PATH)
-profile_path = "--user-data-dir=" + config.get(os.path.expanduser("brave_options_path"), os.path.expanduser(DEFAULT_BRAVE_OPTIONS_PATH))
+default_brave_path = os.environ.get("PROGRAMFILES") + r"\BraveSoftware\Brave-Browser\Application\brave.exe"
+brave_path = config.get("brave_path", default_brave_path)
+default_brave_options_path = "--user-data-dir=" + os.environ.get("LOCALAPPDATA") + r"\BraveSoftware\Brave-Browser\User Data"
+profile_path = config.get("brave_options_path", default_brave_options_path)
 
 def get_driver():
     options = Options()

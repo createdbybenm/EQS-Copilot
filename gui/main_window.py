@@ -40,7 +40,7 @@ class Gui:
         keyboard.add_hotkey(set_anchor_key, lambda: add_anchor(self.driver) if self.driver else None)
         keyboard.add_hotkey(mode_anchor_key, lambda: self.toggle_anchor_mode())
         select_key = config.get("select_mode", "alt+s")
-        keyboard.add_hotkey(select_key, lambda: reset_mode(self.driver) if self.driver else None)
+        keyboard.add_hotkey(select_key, lambda: self.reset_mode())
 
     def open_task_list(self):
         self.driver = get_driver()
@@ -73,4 +73,7 @@ class Gui:
             for m, btn in self.btns.items():
                 btn.config(relief="sunken" if m == mode else "raised")
             return True
+        
+    def reset_mode(self):
+        if self.toggle_mode(None) and self.driver: reset_mode(self.driver)
 

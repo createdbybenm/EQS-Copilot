@@ -1,7 +1,7 @@
 {
     "driver": {
-        "brave_path" : "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe",
-        "brave_options_path" : "~\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data"
+        "brave_path" : "",
+        "brave_options_path" : ""
     },
     "keys": {
         "set_h1": "alt+1",
