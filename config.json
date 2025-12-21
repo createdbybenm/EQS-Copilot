@@ -1,8 +1,7 @@
 {
     "driver": {
-        "chrome_driver_path" : "C:\\Tools\\chromedriver.exe",
         "brave_path" : "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe",
-        "brave_options_path" : "--user-data-dir=C:\\Users\\benmu\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data"
+        "brave_options_path" : "~\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data"
     },
     "keys": {
         "set_h1": "alt+1",
