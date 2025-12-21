@@ -1,1 +1,3 @@
-anchor_index = 0
+class State :
+    def __init__(self):
+        self.mode = None

@@ -1,5 +1,18 @@
 {
-    "chrome_driver_path" : "C:\\Tools\\chromedriver.exe",
-    "brave_path" : "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe",
-    "brave_options_path" : "--user-data-dir=C:\\Users\\benmu\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data"
+    "driver": {
+        "chrome_driver_path" : "C:\\Tools\\chromedriver.exe",
+        "brave_path" : "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe",
+        "brave_options_path" : "--user-data-dir=C:\\Users\\benmu\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data"
+    },
+    "keys": {
+        "set_h1": "alt+1",
+        "set_h2": "alt+2",
+        "set_h3": "alt+3",
+        "mode_h1": "ctrl+alt+1",
+        "mode_h2": "ctrl+alt+2",
+        "mode_h3": "ctrl+alt+3",
+        "set_anchor": "alt+a",
+        "mode_anchor": "ctrl+alt+a",
+        "select_mode": "alt+s"
+    }
 }

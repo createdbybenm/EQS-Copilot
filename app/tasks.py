@@ -1,6 +1,4 @@
 from app.driver import switch_to_edit_tab
-from app.state import anchor_index
-from app.utils import load_injections
 
 # selectors = {
 #     "none": "",
@@ -18,7 +16,7 @@ def toggle_heading(driver, level):
         """, level)
         print(f"✅Heading level {level} clicked.")
 
-def toggle_heading_mode(driver, level):
+def switch_heading_mode(driver, level):
     if switch_to_edit_tab(driver):
         driver.execute_script("""
             window.EditorAutomation.setMode(arguments[0], arguments[1]);
@@ -31,9 +29,16 @@ def add_anchor(driver):
         window.EditorAutomation.actions.insertAnchor();
     """)
 
-def toggle_anchor_mode(driver):
+def switch_anchor_mode(driver):
     if switch_to_edit_tab(driver):
         driver.execute_script("""
             window.EditorAutomation.setMode("anchor");
         """)
         print(f"✅Anchor mode activated.")
+
+def reset_mode(driver):
+    if switch_to_edit_tab(driver):
+        driver.execute_script("""
+            window.EditorAutomation.setMode(null);
+        """)
+        print(f"✅Mode reset.")

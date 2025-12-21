@@ -1,15 +1,16 @@
-from app.tasks import toggle_heading, toggle_heading_mode, toggle_anchor_mode, add_anchor
+from app.tasks import toggle_heading, switch_heading_mode, switch_anchor_mode, add_anchor, reset_mode
 from app.driver import get_driver
 from app.config import TASK_LIST_URL
+from app.utils import load_config
 import tkinter as tk
 import keyboard
 
 class Gui:
-    def __init__(self, root):
+    def __init__(self, root, state):
         self.root = root
+        self.state = state
         self.root.title("EQS Copilot")
         self.driver = None
-        self.mode = "none"
         self.btns = {}
 
         self.label = tk.Label(root, text="Hello, World!")
@@ -21,15 +22,25 @@ class Gui:
         for heading in [1, 2, 3]:
             heading_btn = tk.Button(root, text=f"H{heading}", command=lambda h=heading: self.toggle_heading_mode(h))
             heading_btn.pack(pady=2)
-            self.btns[heading] = heading_btn
+            self.btns[f"H{heading}"] = heading_btn
 
         anchor_btn = tk.Button(root, text="Anchor", command=lambda: self.toggle_anchor_mode())
         anchor_btn.pack(pady=2)
         self.btns["Anchor"] = anchor_btn
 
         # Keyboard shortcuts
-        keyboard.add_hotkey('ctrl+shift+1', lambda: self.toggle_heading_mode("H1"))
-        keyboard.add_hotkey('ctrl+q', lambda: self.toggle_heading("H1"))
+        config = load_config()
+        for h in [1, 2, 3]:
+            set_key = config.get(f"set_h{h}", f"alt+{h}")
+            mode_key = config.get(f"mode_h{h}", f"ctrl+alt+{h}")
+            keyboard.add_hotkey(set_key, lambda h=h: self.toggle_heading(h))
+            keyboard.add_hotkey(mode_key, lambda h=h: self.toggle_heading_mode(h))
+        set_anchor_key = config.get("set_anchor", "alt+a")
+        mode_anchor_key = config.get("mode_anchor", "ctrl+alt+a")
+        keyboard.add_hotkey(set_anchor_key, lambda: add_anchor(self.driver) if self.driver else None)
+        keyboard.add_hotkey(mode_anchor_key, lambda: self.toggle_anchor_mode())
+        select_key = config.get("select_mode", "alt+s")
+        keyboard.add_hotkey(select_key, lambda: reset_mode(self.driver) if self.driver else None)
 
     def open_task_list(self):
         self.driver = get_driver()
@@ -40,15 +51,26 @@ class Gui:
             toggle_heading(self.driver, heading)
 
     def toggle_heading_mode(self, heading):
-        if self.driver:
-            toggle_heading_mode(self.driver, heading)
-            self.mode = heading
-            for h, btn in self.btns.items():
-                btn.config(relief="sunken" if h == heading else "raised")
+        if self.toggle_mode(f"H{heading}") and self.driver: switch_heading_mode(self.driver, heading)
+            # self.mode = heading
+            # for h, btn in self.btns.items():
+            #     btn.config(relief="sunken" if h == heading else "raised")
 
     def toggle_anchor_mode(self):
-        if self.driver:
-            toggle_anchor_mode(self.driver)
-            self.mode = "Anchor"
-            for h, btn in self.btns.items():
-                btn.config(relief="sunken" if h == "Anchor" else "raised")
+        if self.toggle_mode("Anchor") and self.driver: switch_anchor_mode(self.driver)
+            # self.mode = "Anchor"
+            # for h, btn in self.btns.items():
+            #     btn.config(relief="sunken" if h == "Anchor" else "raised")
+
+    def toggle_mode(self, mode):
+        if self.state.mode == mode:
+            self.state.mode = None
+            self.btns[mode].config(relief="raised")
+            reset_mode(self.driver)
+            return False
+        else:
+            self.state.mode = mode
+            for m, btn in self.btns.items():
+                btn.config(relief="sunken" if m == mode else "raised")
+            return True
+
