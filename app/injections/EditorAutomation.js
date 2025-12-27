@@ -58,6 +58,5 @@ class EditorAutomation {
         console.log("Mode set to:", mode, "with args:", args);
     }
 }
-
 window.EditorAutomation = new EditorAutomation();
 window.EditorAutomation.init();

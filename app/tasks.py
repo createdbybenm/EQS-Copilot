@@ -8,6 +8,8 @@ from app.driver import switch_to_edit_tab
 #     "Anchor": '[aria-label="Anchor"]',
 # }
 
+# def handle_download(driver):
+
 def toggle_heading(driver, level):
     if switch_to_edit_tab(driver):
         driver.execute_script("""

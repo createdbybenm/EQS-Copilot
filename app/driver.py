@@ -1,10 +1,11 @@
 from app.utils import load_config, load_injections
+from app.config import TIME_OUT_TIME
 # from app.config import DEFAULT_BRAVE_PATH, DEFAULT_BRAVE_OPTIONS_PATH
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
-# from selenium.webdriver.common.by import By
+from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
-# from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support import expected_conditions as EC
 import os
 
 config = load_config()
@@ -22,6 +23,42 @@ def get_driver():
     driver = webdriver.Chrome(options=options)
     return driver
 
+def wait_for_start(driver):
+    driver.execute_script(load_injections("DownloadAutomation"))
+    print("✅Injections loaded.")
+    while True:
+        started = wait_for_click(driver)
+        if started:
+            print("✅Download button clicked in python.")
+            break
+
+def wait_for_click(driver):
+    WebDriverWait(driver, TIME_OUT_TIME).until(EC.url_contains("/details/"))
+    print("✅Task details page loaded.")
+    WebDriverWait(driver, 10).until(
+        lambda d: d.find_element(By.CSS_SELECTOR, ".task-details app-task-status-actions a") 
+    )
+    print("✅Download button found.")
+    driver.execute_script("""
+        window.DownloadAutomation.init();
+    """)
+    WebDriverWait(driver, TIME_OUT_TIME).until(
+        lambda d: d.execute_script("return window.DownloadAutomation.wasClicked();") 
+        or "/details/" not in d.current_url
+    )
+    print("Either download button clicked or navigated away.")
+    if "/details/" not in driver.current_url:
+        driver.execute_script("""
+            window.DownloadAutomation.destroy();
+        """)
+        print("Navigated away from details page.")
+        return False
+    driver.execute_script("""
+        window.DownloadAutomation.destroy();
+    """)
+    print("✅Click detected on download button.")
+    return True
+                          
 def switch_to_edit_tab(driver):
     if not driver:
         print("ERROR: Driver not initialized.")
@@ -35,7 +72,7 @@ def switch_to_edit_tab(driver):
                 WebDriverWait(driver, 10).until(
                     lambda d: d.execute_script("return window.tinymce && tinymce.activeEditor !== null;")
                 )
-                driver.execute_script(load_injections())
+                driver.execute_script(load_injections("EditorAutomation"))
                 driver.execute_script("""
                         window.EditorAutomation.init();
                     """)

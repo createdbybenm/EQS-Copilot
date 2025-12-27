@@ -1,5 +1,6 @@
+from app import driver
 from app.tasks import toggle_heading, switch_heading_mode, switch_anchor_mode, add_anchor, reset_mode
-from app.driver import get_driver
+from app.driver import get_driver, wait_for_start
 from app.config import TASK_LIST_URL
 from app.utils import load_config
 import tkinter as tk
@@ -45,6 +46,10 @@ class Gui:
     def open_task_list(self):
         self.driver = get_driver()
         self.driver.get(TASK_LIST_URL)
+        print("✅Navigated to task list.")
+        if self.driver:
+            wait_for_start(self.driver)
+        
 
     def toggle_heading(self, heading):
         if self.driver:
@@ -76,4 +81,5 @@ class Gui:
         
     def reset_mode(self):
         if self.toggle_mode(None) and self.driver: reset_mode(self.driver)
+
 
